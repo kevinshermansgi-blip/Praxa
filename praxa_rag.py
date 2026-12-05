@@ -42,7 +42,9 @@ def answer_and_sources(question: str) -> dict[str, str]:
     """
     result = chain_with_sources.invoke(question)
     response_text = result["answer"].content
-    sources = "\n\n".join(f"{doc.metadata['source']}, page {doc.metadata['page']}" for doc in result["context_docs"])
+    # page metadata is 0-based; dict.fromkeys drops repeats while keeping order
+    sources = "\n\n".join(dict.fromkeys(
+        f"{doc.metadata['source']}, page {doc.metadata['page'] + 1}" for doc in result["context_docs"]))
     return {"answer": response_text,
             "sources": sources}
 

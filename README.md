@@ -18,7 +18,7 @@
 1. **Ingest** (`context.py`): downloads theatre PDFs, splits them into overlapping 1,000-character chunks, embeds each chunk with `sentence-transformers/all-MiniLM-L6-v2` and stores them in a persistent **Chroma** vector database.
 2. **Retrieve and generate** (`praxa_rag.py`): a **LangChain** pipeline retrieves the chunks most relevant to the question, inserts them into the prompt, calls the LLM and returns the answer together with the source file and page of each chunk.
 3. **Model** (`model.py`): a thin wrapper that sends requests to any model available on **OpenRouter** through its OpenAI-compatible API. The default is `google/gemma-4-31b-it:free`, and you can switch models with one argument.
-4. **Interface** (`praxa_client.py`): a **Streamlit** chat UI. *In progress: it currently echoes your messages and is not yet connected to the RAG pipeline.*
+4. **Interface** (`praxa_client.py`): a **Streamlit** chat app. Each answer has a collapsible **Sources** section listing the PDF pages it used.
 
 ## Tech stack
 
@@ -56,7 +56,7 @@ print(result["sources"])
 
 Or run `python praxa_rag.py` to see a demonstration of each pipeline stage.
 
-**3. Launch the chat UI (in progress):**
+**3. Launch the chat app:**
 
 ```bash
 streamlit run praxa_client.py
@@ -74,7 +74,7 @@ streamlit run praxa_client.py
 
 ## Roadmap
 
-- Connect the Streamlit UI to `answer_and_sources()` and show citations in the chat
+- Stream answers token by token in the chat app
 - Add more source documents and a command to refresh the vector store
 - Evaluate answer quality across different OpenRouter models
 
